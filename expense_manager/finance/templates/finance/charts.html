@@ -1,0 +1,27 @@
+{% extends "finance/base.html" %}
+{% block content %}
+<h2>Charts</h2>
+
+<canvas id="myChart" height="100"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('myChart');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    datasets: [{
+      label: 'Income',
+      data: [3000,5000,4000,6000,5000,7000],
+      borderWidth: 2
+    },{
+      label: 'Expense',
+      data: [2000,2500,3000,4000,3500,3000],
+      borderWidth: 2
+    }]
+  }
+});
+</script>
+{% endblock %}

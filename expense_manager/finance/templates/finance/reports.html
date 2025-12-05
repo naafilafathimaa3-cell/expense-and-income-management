@@ -1,0 +1,34 @@
+{% extends "finance/base.html" %}
+{% block content %}
+<h2>Reports</h2>
+
+<form method="get" class="row mb-3">
+  <div class="col-md-4">
+    <input type="number" name="year" class="form-control" placeholder="Year">
+  </div>
+  <div class="col-md-4">
+    <input type="number" name="month" class="form-control" placeholder="Month">
+  </div>
+  <div class="col-md-4">
+    <button class="btn btn-primary w-100">Filter</button>
+  </div>
+</form>
+
+<h3>Totals</h3>
+
+<p><strong>Income:</strong> ₹ {{ income }}</p>
+<p><strong>Expense:</strong> ₹ {{ expense }}</p>
+
+<h3>Records</h3>
+<table class="table table-striped">
+  <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th></tr>
+  {% for t in transactions %}
+  <tr>
+    <td>{{ t.date }}</td>
+    <td>{{ t.get_type_display }}</td>
+    <td>{{ t.category }}</td>
+    <td>₹ {{ t.amount }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

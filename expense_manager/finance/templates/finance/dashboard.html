@@ -1,0 +1,48 @@
+{% extends "finance/base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card text-bg-success mb-3">
+      <div class="card-body">
+        <h4>Income</h4>
+        <p class="fs-3">₹ {{ income }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-bg-danger mb-3">
+      <div class="card-body">
+        <h4>Expense</h4>
+        <p class="fs-3">₹ {{ expense }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-bg-info mb-3">
+      <div class="card-body">
+        <h4>Balance</h4>
+        <p class="fs-3">₹ {{ balance }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>Recent Transactions</h3>
+<table class="table table-striped">
+  <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th></tr>
+  {% for t in recent_tx %}
+  <tr>
+    <td>{{ t.date }}</td>
+    <td>{{ t.get_type_display }}</td>
+    <td>{{ t.category }}</td>
+    <td>₹ {{ t.amount }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">No transactions yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
